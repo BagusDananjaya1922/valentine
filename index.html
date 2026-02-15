@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Our Love Story ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:black;
+color:white;
+overflow-x:hidden;
+}
+
+/* OPENING */
+#opening{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:linear-gradient(135deg,#ff0055,#ff66cc);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+z-index:999;
+animation:fadeOut 2s forwards;
+animation-delay:5s;
+}
+
+#opening h1{
+font-size:50px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes fadeOut{
+to{opacity:0;visibility:hidden;}
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+/* BACKGROUND */
+.bg{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:linear-gradient(270deg,#ff758c,#ff7eb3,#ffc3a0);
+background-size:600% 600%;
+animation:bgmove 12s ease infinite;
+z-index:-1;
+}
+
+@keyframes bgmove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* HEARTS */
+.heart{
+position:fixed;
+top:-10px;
+font-size:24px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+/* FIREWORK */
+.firework{
+position:fixed;
+font-size:30px;
+animation:explode 1.5s forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(0);}
+100%{transform:scale(2);opacity:0;}
+}
+
+/* MAIN */
+.container{
+text-align:center;
+padding:30px;
+}
+
+h1{
+font-size:45px;
+text-shadow:0 0 15px pink;
+}
+
+p{
+font-size:20px;
+}
+
+/* SLIDESHOW */
+#slide{
+width:300px;
+border-radius:20px;
+box-shadow:0 0 25px hotpink;
+animation:zoom 2s;
+}
+
+@keyframes zoom{
+from{transform:scale(0);}
+to{transform:scale(1);}
+}
+
+/* GALLERY */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+transition:0.5s;
+}
+
+.gallery img:hover{
+transform:scale(1.1) rotate(2deg);
+}
+
+/* BUTTON */
+button{
+background:#ff0066;
+border:none;
+padding:15px 30px;
+border-radius:25px;
+color:white;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 0 15px pink;
+margin:10px;
+}
+
+button:hover{
+background:#ff3399;
+}
+
+/* POPUP */
+#popup{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.popup-content{
+background:white;
+color:black;
+padding:30px;
+border-radius:20px;
+max-width:400px;
+animation:zoom 1s;
+}
+</style>
+</head>
+
+<body>
+
+<div id="opening">
+<h1>❤️ Welcome My Bini  ❤️</h1>
+<p>Our story is loading...</p>
+</div>
+
+<div class="bg"></div>
+
+<audio id="musik" loop>
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="playMusic()">Play Musik Sayaaaaang ❤️</button>
+
+<div class="container">
+<h1>Happy Valentine Sayangkuuu Cintakuuuuu 💖</h1>
+<p id="typing"></p>
+
+<img id="slide" src="POTO.jpg">
+
+<br>
+<button onclick="openPopup()">Buka Surat Cinta 💌</button>
+<button onclick="fireworks()">Surprise 🎆</button>
+
+<h2>Itu Ada Tombol di Kiri Atas di Pencet Yahhhhh</h2>
+
+<div class="gallery">
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+<img src="foto5.jpg">
+<img src="foto6.jpg">
+</div>
+</div>
+
+<div id="popup">
+<div class="popup-content">
+<h2>For My Bini ❤️</h2>
+<p>
+Happy Valentine, sayangkuuuu cintakuuu 💖<br>
+maaf yah sayaang aku telat ngucapin, tapi kalau soal romantis aku gercep kooo<br>
+makasiiw yah sudah hadir dalam hidupku 💕<br>
+aku bersyukur banget setiap hari punya kamu 🥰<br>
+wopyuuu sayaaaang ❤️
+</p>
+<button onclick="closePopup()">Tutup</button>
+</div>
+</div>
+
+<script>
+function playMusic(){
+  const audio = document.getElementById("musik");
+  audio.play();
+}
+
+/* Typing */
+const text="Aku mencintaimu lebih dari apapun di dunia ini ❤️";
+let i=0;
+function typing(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,100);
+}
+}
+typing();
+
+/* Slideshow */
+const fotos=["foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg"];
+let index=0;
+setInterval(()=>{
+index=(index+1)%fotos.length;
+document.getElementById("slide").src=fotos[index];
+},2500);
+
+/* Hearts */
+function heart(){
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(2+Math.random()*3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+}
+setInterval(heart,200);
+
+/* Fireworks */
+function fireworks(){
+for(let i=0;i<20;i++){
+const f=document.createElement("div");
+f.className="firework";
+f.innerHTML="✨";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1500);
+}
+}
+
+/* Popup */
+function openPopup(){
+document.getElementById("popup").style.display="flex";
+}
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+</script>
+function playMusic(){
+  const audio = document.getElementById("musik");
+  audio.play();
+}
+
+</body>
+</html>
